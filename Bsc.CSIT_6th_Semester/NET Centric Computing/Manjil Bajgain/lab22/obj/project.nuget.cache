@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "rV9rnSA0og7+ISnUTktyGMGlPDqwNA0WLUZjSPRAOfmll+8k5IbcgcvsfiH0V2TruPNZ9iAnZE0RlCVABMqBOA==",
+  "success": true,
+  "projectFilePath": "/home/manjil/Documents/Manjil/NET Centric Computing/Manjil Bajgain/lab22/lab22.csproj",
+  "expectedPackageFiles": [
+    "/home/manjil/.nuget/packages/microsoft.netcore.app.ref/6.0.8/microsoft.netcore.app.ref.6.0.8.nupkg.sha512",
+    "/home/manjil/.nuget/packages/microsoft.aspnetcore.app.ref/6.0.8/microsoft.aspnetcore.app.ref.6.0.8.nupkg.sha512",
+    "/home/manjil/.nuget/packages/microsoft.netcore.app.host.linux-x64/6.0.8/microsoft.netcore.app.host.linux-x64.6.0.8.nupkg.sha512"
+  ],
+  "logs": []
+}

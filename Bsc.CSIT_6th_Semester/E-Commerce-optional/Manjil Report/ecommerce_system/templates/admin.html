@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+    <h2>Admin Dashboard (Database Management)</h2>
+    <div style="background: #27ae60; color: #fff; padding: 0.5rem 1rem; border-radius: 4px; font-weight: bold;">
+        Total Revenue: Rs. {{ "%.2f"|format(revenue) }}
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+    <!-- Add Product Form (CRUD: Create) -->
+    <div style="background: #fff; padding: 1.5rem; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); height: fit-content;">
+        <h3>Add New Dish</h3>
+        <form method="POST" action="{{ url_for('admin_add_product') }}" style="margin-top: 1rem;">
+            <div class="form-group" style="margin-bottom: 0.8rem;">
+                <label>Dish Name</label>
+                <input type="text" name="name" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <div class="form-group" style="margin-bottom: 0.8rem;">
+                <label>Category</label>
+                <select name="category_id" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                    {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0.8rem;">
+                <label>Price (Rs.)</label>
+                <input type="number" step="0.5" name="price" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <div class="form-group" style="margin-bottom: 0.8rem;">
+                <label>Description</label>
+                <textarea name="description" rows="2" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%;">Insert Product Record</button>
+        </form>
+    </div>
+
+    <!-- Product Table (CRUD: Read & Delete) -->
+    <div>
+        <h3>Catalog Inventory Items ({{ products|length }})</h3>
+        <table class="cart-table" style="margin-top: 0.8rem;">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prod in products %}
+                <tr>
+                    <td>#{{ prod.id }}</td>
+                    <td><strong>{{ prod.name }}</strong></td>
+                    <td>{{ prod.category_name }}</td>
+                    <td>Rs. {{ "%.2f"|format(prod.price) }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin_delete_product', product_id=prod.id) }}">
+                            <button type="submit" class="btn-danger" onclick="return confirm('Delete this record from database?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h3 style="margin-top: 2rem;">Customer Order Transactions</h3>
+        <table class="cart-table" style="margin-top: 0.8rem;">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Gateway</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ord in orders %}
+                <tr>
+                    <td>#ORD-{{ ord.id }}</td>
+                    <td>{{ ord.customer_name }}</td>
+                    <td>{{ ord.payment_method }}</td>
+                    <td>Rs. {{ "%.2f"|format(ord.amount) }}</td>
+                    <td><span style="color: green; font-weight: bold;">{{ ord.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No transactions recorded yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="store-layout">
+    <!-- Category Sidebar -->
+    <aside class="sidebar">
+        <h3>Categories</h3>
+        <ul class="category-list">
+            <li>
+                <a href="{{ url_for('index') }}" class="{{ 'active' if not active_cat else '' }}">All Dishes</a>
+            </li>
+            {% for cat in categories %}
+            <li>
+                <a href="{{ url_for('index', category=cat.id) }}" class="{{ 'active' if active_cat|int == cat.id else '' }}">
+                    {{ cat.name }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <!-- Product Grid -->
+    <section class="main-content">
+        <h2>Available Dishes</h2>
+        <div class="product-grid">
+            {% for prod in products %}
+            <div class="card">
+                <div class="card-body">
+                    <span class="badge">{{ prod.category_name }}</span>
+                    <h4>{{ prod.name }}</h4>
+                    <p class="desc">{{ prod.description }}</p>
+                    <div class="card-footer">
+                        <span class="price">Rs. {{ "%.2f"|format(prod.price) }}</span>
+                        <form action="{{ url_for('add_to_cart', product_id=prod.id) }}" method="POST">
+                            <button type="submit" class="btn-primary">+ Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p>No dishes found matching your selection.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Recommendation System Engine -->
+        <section class="recommendations-box">
+            <h3>Recommended For You</h3>
+            <p class="rec-caption">Based on popular pairings and customer activity</p>
+            <div class="product-grid compact">
+                {% for rec in recommendations %}
+                <div class="card compact-card">
+                    <div class="card-body">
+                        <h5>{{ rec.name }}</h5>
+                        <p class="price">Rs. {{ "%.2f"|format(rec.price) }}</p>
+                        <form action="{{ url_for('add_to_cart', product_id=rec.id) }}" method="POST">
+                            <button type="submit" class="btn-secondary">Add</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </section>
+</section>
+{% endblock %}

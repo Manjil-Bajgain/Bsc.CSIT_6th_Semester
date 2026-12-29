@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ seo.title if seo else "Fresh Gourmet Store" }}</title>
+    
+    <!-- SEO Optimization Meta Tags (Laboratory Unit 6/7 Requirement) -->
+    <meta name="description" content="{{ seo.description if seo else 'Online E-commerce store' }}">
+    <meta name="keywords" content="{{ seo.keywords if seo else 'ecommerce, food, order' }}">
+    <meta property="og:title" content="{{ seo.title if seo else 'Fresh Gourmet' }}">
+    <meta property="og:description" content="{{ seo.description if seo else 'Online E-commerce store' }}">
+    <meta property="og:type" content="website">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Google Analytics (gtag.js) Integration -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-MEASUREMENT_ID');
+    </script>
+
+    <!-- Meta / Facebook Pixel Integration -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '123456789012345');
+      fbq('track', 'PageView');
+    </script>
+
+    <!-- Twitter / X Universal Website Tag Integration -->
+    <script>
+      !function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+      },s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+      a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+      twq('config','tw-pixel-id');
+      twq('track','PageView');
+    </script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="brand-logo">GourmetCart</a>
+            <form action="{{ url_for('index') }}" method="GET" class="search-box">
+                <input type="text" name="q" placeholder="Search delicious food items..." value="{{ request.args.get('q', '') }}">
+                <button type="submit">Search</button>
+            </form>
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}">Catalog</a>
+                <a href="{{ url_for('view_cart') }}" class="cart-btn">Cart ({{ session.get('cart', {}) | length }})</a>
+                
+                {% if session.get('user_id') %}
+                    {% if session.get('role') == 1 %}
+                        <a href="{{ url_for('admin_dashboard') }}" style="color: #f39c12; font-weight: bold;">Admin Panel</a>
+                    {% endif %}
+                    <span style="color: #bbb; margin-left: 1rem;">Hi, {{ session.get('username') }}</span>
+                    <a href="{{ url_for('logout') }}" style="color: #e74c3c;">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('register') }}">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div style="margin-bottom: 1.5rem;">
+                    {% for category, message in messages %}
+                        <div style="padding: 0.8rem; border-radius: 4px; background: {% if category=='danger' %}#f8d7da{% elif category=='success' %}#d4edda{% else %}#fff3cd{% endif %}; color: #333; margin-bottom: 0.5rem;">
+                            {{ message }}
+                        </div>
+                    {% endfor %}s
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 GourmetCart E-Commerce System - Prepared for E-Commerce Laboratory Works</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

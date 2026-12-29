@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagarik App - Citizen Data Sovereignty | नागरिक एप</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gov-crimson: #C8102E;
+            --gov-navy: #003893;
+            --gov-dark: #0f172a;
+            --bg-page: #f1f5f9;
+            --card-border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: #334155; min-height: 100vh; display: flex; flex-direction: column; }
+        .top-strip { background-color: var(--gov-crimson); height: 4px; width: 100%; }
+        .gov-header { background: #ffffff; border-bottom: 1px solid var(--card-border); padding: 14px 2rem; }
+        .header-content { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+        .emblem-title-group { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+        .gov-emblem { width: 48px; height: auto; }
+        .title-text h4 { font-family: 'Mukta', sans-serif; color: var(--gov-crimson); font-size: 0.85rem; font-weight: 700; }
+        .title-text h2 { font-family: 'Mukta', sans-serif; color: var(--gov-navy); font-size: 1.15rem; font-weight: 800; }
+        .container { max-width: 900px; margin: 28px auto; padding: 0 1.5rem; flex-grow: 1; width: 100%; }
+        .intro-box { background: white; border-radius: 10px; padding: 20px; border-left: 4px solid var(--gov-crimson); margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+        .intro-box h3 { color: var(--gov-dark); font-size: 1.1rem; margin-bottom: 4px; }
+        .intro-box p { font-size: 0.85rem; color: #64748b; line-height: 1.4; }
+        .card { background: #ffffff; border: 1px solid var(--card-border); border-radius: 10px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
+        .agency-name { font-weight: 700; color: var(--gov-navy); font-size: 1rem; }
+        .badge { padding: 3px 8px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-approved { background: #dcfce7; color: #15803d; }
+        .badge-rejected { background: #fee2e2; color: #b91c1c; }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.85rem; margin-bottom: 16px; }
+        .details-grid div strong { color: #475569; display: block; font-size: 0.75rem; text-transform: uppercase; }
+        .btn-group { display: flex; gap: 10px; }
+        .btn-approve { background: #16a34a; color: white; border: none; padding: 9px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+        .btn-approve:hover { background: #15803d; }
+        .btn-deny { background: #dc2626; color: white; border: none; padding: 9px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+        .btn-deny:hover { background: #b91c1c; }
+        .nav-back { color: var(--gov-navy); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="top-strip"></div>
+    <header class="gov-header">
+        <div class="header-content">
+            <a href="/" class="emblem-title-group">
+                <img class="gov-emblem" src="https://upload.wikimedia.org/wikipedia/commons/2/23/Emblem_of_Nepal.svg" alt="Emblem">
+                <div class="title-text">
+                    <h4>नागरिक एप (Nagarik App Mock Portal)</h4>
+                    <h2>नागरिक डाटा सहमति तथा सार्वभौमिकता (Citizen Consent)</h2>
+                </div>
+            </a>
+            <a href="/" class="nav-back">&larr; Return to Gateway Hub</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="intro-box">
+            <h3>व्यक्तिगत डाटा पहुँच अनुरोधहरू (Data Access Requests)</h3>
+            <p>Under the Nepal Enterprise Architecture (NEA) framework, no government department can view your authoritative records without explicit, purpose-bound authorization.</p>
+        </div>
+
+        {% for r in requests %}
+        <div class="card">
+            <div class="card-header">
+                <span class="agency-name">🏛️ Requesting Body: {{ r.requesting_agency }}</span>
+                <span class="badge {% if r.status == 'PENDING' %}badge-pending{% elif r.status == 'APPROVED' %}badge-approved{% else %}badge-rejected{% endif %}">
+                    {{ r.status }}
+                </span>
+            </div>
+            <div class="details-grid">
+                <div>
+                    <strong>Purpose / प्रयोजन:</strong>
+                    <span>{{ r.purpose }}</span>
+                </div>
+                <div>
+                    <strong>Requested Attribute:</strong>
+                    <span>Tax Clearance Status (FY {{ r.fiscal_year }})</span>
+                </div>
+                <div>
+                    <strong>Authoritative Provider:</strong>
+                    <span>Inland Revenue Department (IRD)</span>
+                </div>
+                <div>
+                    <strong>Target PAN:</strong>
+                    <span><code>{{ r.target_pan }}</code></span>
+                </div>
+            </div>
+
+            {% if r.status == "PENDING" %}
+            <div class="btn-group">
+                <button class="btn-approve" onclick="handleConsent('{{ r.request_id }}', 'APPROVE')">✓ Authorize Data Verification</button>
+                <button class="btn-deny" onclick="handleConsent('{{ r.request_id }}', 'REJECT')">✕ Deny Access</button>
+            </div>
+            {% else %}
+            <p style="font-size: 0.8rem; color: #64748b; font-style: italic;">
+                Consent decision finalized. Transaction recorded in the National Immutable Audit Ledger.
+            </p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </main>
+
+    <script>
+        async function handleConsent(requestId, action) {
+            const res = await fetch('/api/v1/gateway/consent/action', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ request_id: requestId, action: action })
+            });
+            const data = await res.json();
+            alert(`Audit Entry Generated!\nDecision: ${data.decision}\nSHA-256 Hash: ${data.audit_hash}`);
+            location.reload();
+        }
+    </script>
+</body>
+</html>

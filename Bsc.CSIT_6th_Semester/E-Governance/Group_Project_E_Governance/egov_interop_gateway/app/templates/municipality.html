@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kathmandu Ward No. 04 - Officer Portal | नेपाल सरकार</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gov-crimson: #C8102E;
+            --gov-navy: #003893;
+            --gov-dark: #0f172a;
+            --bg-page: #f8fafc;
+            --card-border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: #334155; min-height: 100vh; display: flex; flex-direction: column; }
+        .top-strip { background-color: var(--gov-crimson); height: 4px; width: 100%; }
+        .gov-header { background: #ffffff; border-bottom: 1px solid var(--card-border); padding: 14px 2rem; }
+        .header-content { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+        .emblem-title-group { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+        .gov-emblem { width: 56px; height: auto; }
+        .title-text h4 { font-family: 'Mukta', sans-serif; color: var(--gov-crimson); font-size: 0.9rem; font-weight: 700; }
+        .title-text h2 { font-family: 'Mukta', sans-serif; color: var(--gov-navy); font-size: 1.2rem; font-weight: 800; }
+        .container { max-width: 1200px; margin: 28px auto; padding: 0 1.5rem; flex-grow: 1; }
+        .card { background: #fff; border: 1px solid var(--card-border); border-radius: 10px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+        .card h3 { font-size: 1.15rem; color: var(--gov-dark); margin-bottom: 16px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+        label { display: block; font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 4px; text-transform: uppercase; }
+        input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; }
+        input:focus { outline: 2px solid var(--gov-navy); }
+        .btn-submit { background: var(--gov-navy); color: white; border: none; padding: 11px 24px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+        .btn-submit:hover { background: #002b70; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+        th { background: #f8fafc; color: #475569; font-weight: 600; text-align: left; padding: 12px; border-bottom: 1px solid var(--card-border); }
+        td { padding: 12px; border-bottom: 1px solid #f1f5f9; }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-approved { background: #dcfce7; color: #15803d; }
+        .badge-rejected { background: #fee2e2; color: #b91c1c; }
+        .btn-verify { background: #e2e8f0; color: #1e293b; border: none; padding: 6px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+        .btn-verify:hover { background: #cbd5e1; }
+        .nav-back { color: var(--gov-navy); text-decoration: none; font-size: 0.85rem; font-weight: 600; display: inline-block; margin-bottom: 14px; }
+    </style>
+</head>
+<body>
+    <div class="top-strip"></div>
+    <header class="gov-header">
+        <div class="header-content">
+            <a href="/" class="emblem-title-group">
+                <img class="gov-emblem" src="https://upload.wikimedia.org/wikipedia/commons/2/23/Emblem_of_Nepal.svg" alt="Emblem">
+                <div class="title-text">
+                    <h4>काठमाडौँ महानगरपालिका - वडा नं. ४</h4>
+                    <h2>स्थानिय सेवा प्रवाह तथा सिफारिस शाखा (Service Desk)</h2>
+                </div>
+            </a>
+            <a href="/" class="nav-back">&larr; Return to Gateway Hub</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- New Application Form -->
+        <div class="card">
+            <h3>व्यवसाय नवीकरण तथा कर चुक्ता प्रमाणीकरण (Interoperability Verification)</h3>
+            <form id="verifyForm">
+                <div class="form-grid">
+                    <div>
+                        <label>Citizen PAN / करदाता नं.</label>
+                        <input type="text" id="pan" value="300123456" required>
+                    </div>
+                    <div>
+                        <label>Fiscal Year / आर्थिक वर्ष</label>
+                        <input type="text" id="fy" value="2082/83" required>
+                    </div>
+                    <div>
+                        <label>Service Purpose / प्रयोजन</label>
+                        <input type="text" id="purpose" value="Business Registration Renewal" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Dispatch Interoperability Verification Request</button>
+            </form>
+        </div>
+
+        <!-- Verification Tracker -->
+        <div class="card">
+            <h3>Active Inter-Agency Verification Requests</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Citizen PAN</th>
+                        <th>Fiscal Year</th>
+                        <th>Target Agency</th>
+                        <th>Purpose</th>
+                        <th>Status</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="requestsBody">
+                    {% for r in requests %}
+                    <tr id="row-{{ r.request_id }}">
+                        <td><code>{{ r.request_id[:8] }}...</code></td>
+                        <td><strong>{{ r.target_pan }}</strong></td>
+                        <td>{{ r.fiscal_year }}</td>
+                        <td>Inland Revenue Dept (IRD)</td>
+                        <td>{{ r.purpose }}</td>
+                        <td>
+                            <span class="badge {% if r.status == 'PENDING' %}badge-pending{% elif r.status == 'APPROVED' %}badge-approved{% else %}badge-rejected{% endif %}" id="status-{{ r.request_id }}">
+                                {{ r.status }}
+                            </span>
+                        </td>
+                        <td id="res-{{ r.request_id }}">
+                            <button class="btn-verify" onclick="checkStatus('{{ r.request_id }}')">Query Result</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('verifyForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const res = await fetch('/api/v1/municipality/request-verification', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    pan: document.getElementById('pan').value,
+                    fiscal_year: document.getElementById('fy').value,
+                    purpose: document.getElementById('purpose').value
+                })
+            });
+            const data = await res.json();
+            alert("Success: Verification request dispatched. Citizen prompt generated in Nagarik Portal.");
+            location.reload();
+        };
+
+        async function checkStatus(id) {
+            const res = await fetch(`/api/v1/municipality/check-status/${id}`);
+            const data = await res.json();
+            const cell = document.getElementById(`res-${id}`);
+            if (data.status === "APPROVED") {
+                cell.innerHTML = `<span style="color:#15803d; font-weight:700;">✓ Cleared (${data.citizen_name})</span>`;
+                document.getElementById(`status-${id}`).className = "badge badge-approved";
+                document.getElementById(`status-${id}`).innerText = "APPROVED";
+            } else if (data.status === "REJECTED") {
+                cell.innerHTML = `<span style="color:#b91c1c; font-weight:700;">✗ Denied by Citizen</span>`;
+                document.getElementById(`status-${id}`).className = "badge badge-rejected";
+                document.getElementById(`status-${id}`).innerText = "REJECTED";
+            } else {
+                alert("Status: Awaiting citizen consent on Nagarik App.");
+            }
+        }
+
+        // Auto-poll status every 4 seconds to enable dynamic demonstration
+        setInterval(async () => {
+            const rows = document.querySelectorAll('[id^="status-"]');
+            for (let el of rows) {
+                if (el.innerText.trim() === "PENDING") {
+                    const reqId = el.id.replace("status-", "");
+                    const res = await fetch(`/api/v1/municipality/check-status/${reqId}`);
+                    const data = await res.json();
+                    if (data.status !== "PENDING") {
+                        checkStatus(reqId);
+                    }
+                }
+            }
+        }, 4000);
+    </script>
+</body>
+</html>

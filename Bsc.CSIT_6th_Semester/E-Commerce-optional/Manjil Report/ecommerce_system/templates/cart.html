@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="cart-container">
+    <h2>Your Shopping Cart</h2>
+    {% if items %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Rate</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td><strong>{{ item.product.name }}</strong></td>
+                <td>Rs. {{ "%.2f"|format(item.product.price) }}</td>
+                <td>
+                    <div class="quantity-controller">
+                        <form action="{{ url_for('update_cart') }}" method="POST">
+                            <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                            <input type="hidden" name="action" value="decrease">
+                            <button type="submit">-</button>
+                        </form>
+                        <span>{{ item.qty }}</span>
+                        <form action="{{ url_for('update_cart') }}" method="POST">
+                            <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                            <input type="hidden" name="action" value="increase">
+                            <button type="submit">+</button>
+                        </form>
+                    </div>
+                </td>
+                <td>Rs. {{ "%.2f"|format(item.subtotal) }}</td>
+                <td>
+                    <form action="{{ url_for('update_cart') }}" method="POST">
+                        <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                        <input type="hidden" name="action" value="remove">
+                        <button type="submit" class="btn-danger">x</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="cart-summary">
+        <h3>Grand Total: Rs. {{ "%.2f"|format(total) }}</h3>
+        <a href="{{ url_for('checkout') }}" class="btn-checkout">Proceed to Secure Checkout &rarr;</a>
+    </div>
+    {% else %}
+    <p>Your cart is empty. <a href="{{ url_for('index') }}">Continue browsing meals</a>.</p>
+    {% endif %}
+
+    <!-- Recommendation Box inside Cart -->
+    {% if recommendations %}
+    <div class="recommendations-box">
+        <h3>Frequently Bought Together</h3>
+        <div class="product-grid compact">
+            {% for rec in recommendations %}
+            <div class="card compact-card">
+                <div class="card-body">
+                    <h5>{{ rec.name }}</h5>
+                    <p class="price">Rs. {{ "%.2f"|format(rec.price) }}</p>
+                    <form action="{{ url_for('add_to_cart', product_id=rec.id) }}" method="POST">
+                        <button type="submit" class="btn-secondary">Add to Order</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

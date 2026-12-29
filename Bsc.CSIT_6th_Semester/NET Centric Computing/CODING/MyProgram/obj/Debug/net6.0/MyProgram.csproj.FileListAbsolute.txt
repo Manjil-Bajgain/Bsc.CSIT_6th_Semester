@@ -1,0 +1,15 @@
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/bin/Debug/net6.0/MyProgram
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/bin/Debug/net6.0/MyProgram.deps.json
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/bin/Debug/net6.0/MyProgram.runtimeconfig.json
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/bin/Debug/net6.0/MyProgram.dll
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/bin/Debug/net6.0/MyProgram.pdb
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/obj/Debug/net6.0/MyProgram.csproj.AssemblyReference.cache
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/obj/Debug/net6.0/MyProgram.GeneratedMSBuildEditorConfig.editorconfig
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/obj/Debug/net6.0/MyProgram.AssemblyInfoInputs.cache
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/obj/Debug/net6.0/MyProgram.AssemblyInfo.cs
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/obj/Debug/net6.0/MyProgram.csproj.CoreCompileInputs.cache
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/obj/Debug/net6.0/MyProgram.dll
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/obj/Debug/net6.0/refint/MyProgram.dll
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/obj/Debug/net6.0/MyProgram.pdb
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/obj/Debug/net6.0/MyProgram.genruntimeconfig.cache
+/home/manjil/Documents/Manjil/NET Centric Computing/CODING/MyProgram/obj/Debug/net6.0/ref/MyProgram.dll

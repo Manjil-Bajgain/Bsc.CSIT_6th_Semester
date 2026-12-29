@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal GEA Interoperability Gateway | नेपाल सरकार</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gov-crimson: #C8102E;
+            --gov-navy: #003893;
+            --gov-dark: #0f172a;
+            --bg-page: #f8fafc;
+            --card-border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: #334155;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Government Banner */
+        .top-strip {
+            background-color: var(--gov-crimson);
+            height: 4px;
+            width: 100%;
+        }
+
+        .gov-header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--card-border);
+            padding: 16px 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .emblem-title-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .gov-emblem {
+            width: 72px;
+            height: auto;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+        }
+
+        .title-text h4 {
+            font-family: 'Mukta', sans-serif;
+            color: var(--gov-crimson);
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .title-text h2 {
+            font-family: 'Mukta', sans-serif;
+            color: var(--gov-navy);
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .title-text p {
+            font-size: 0.78rem;
+            color: #64748b;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .header-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+
+        /* Hero / Introduction */
+        .hero {
+            max-width: 1200px;
+            margin: 30px auto 10px;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: var(--gov-dark);
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #64748b;
+            font-size: 0.95rem;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Grid of Access Portals */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto 40px;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            flex-grow: 1;
+        }
+
+        .portal-card {
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: transparent;
+            transition: background-color 0.2s ease;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(0, 56, 147, 0.12);
+            border-color: #cbd5e1;
+        }
+
+        .card-ward:hover::before { background: var(--gov-navy); }
+        .card-nagarik:hover::before { background: var(--gov-crimson); }
+        .card-audit:hover::before { background: #059669; }
+        .card-api:hover::before { background: #7c3aed; }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .tag-ward { background: #eff6ff; color: #1e40af; }
+        .tag-nagarik { background: #fef2f2; color: #991b1b; }
+        .tag-audit { background: #ecfdf5; color: #065f46; }
+        .tag-api { background: #f5f3ff; color: #5b21b6; }
+
+        .portal-card h3 {
+            font-size: 1.15rem;
+            color: var(--gov-dark);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .portal-card p {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.45;
+            margin-bottom: 20px;
+        }
+
+        .portal-link {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background 0.15s ease;
+        }
+
+        .btn-ward { background: var(--gov-navy); color: #fff; }
+        .btn-ward:hover { background: #002b70; }
+
+        .btn-nagarik { background: var(--gov-crimson); color: #fff; }
+        .btn-nagarik:hover { background: #a50b23; }
+
+        .btn-audit { background: #059669; color: #fff; }
+        .btn-audit:hover { background: #047857; }
+
+        .btn-api { background: #334155; color: #fff; }
+        .btn-api:hover { background: #1e293b; }
+
+        /* Architecture Footnote Box */
+        .info-strip {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            padding: 0 2rem;
+        }
+
+        .info-box {
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            border-left: 4px solid var(--gov-navy);
+            border-radius: 8px;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 0.83rem;
+            color: #475569;
+        }
+
+        .info-box strong {
+            color: var(--gov-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: #ffffff;
+            border-top: 1px solid var(--card-border);
+            padding: 20px 2rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-strip"></div>
+
+    <header class="gov-header">
+        <div class="header-content">
+            <div class="emblem-title-group">
+                <!-- Official Emblem of Nepal SVG from Wikimedia Commons -->
+                <img class="gov-emblem" 
+                     src="https://upload.wikimedia.org/wikipedia/commons/2/23/Emblem_of_Nepal.svg" 
+                     alt="Government of Nepal Emblem" 
+                     loading="eager">
+                <div class="title-text">
+                    <h4>नेपाल सरकार | Government of Nepal</h4>
+                    <h2>राष्ट्रिय अन्तर-निकाय डाटा गेटवे</h2>
+                    <p>National GEA Cross-Agency Interoperability & Consent Gateway</p>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="status-dot"></span>
+                <span>Gateway Active (GEA v2.0)</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Cross-Agency Data Exchange & Verification</h1>
+        <p>A unified, consent-driven interoperability layer eliminating duplicate document submissions across Local, Provincial, and Federal tiers.</p>
+    </section>
+
+    <main class="container">
+        <!-- Consumer Agency (Municipality) -->
+        <div class="portal-card card-ward">
+            <div>
+                <span class="card-tag tag-ward">G2G Consumer</span>
+                <h3>Municipality Desk</h3>
+                <p>Simulates local ward officer requesting direct tax clearance validation from IRD without accepting physical paper certificates.</p>
+            </div>
+            <a href="/municipality" class="portal-link btn-ward">Access Ward Portal &rarr;</a>
+        </div>
+
+        <!-- Citizen Consent (Nagarik App Mock) -->
+        <div class="portal-card card-nagarik">
+            <div>
+                <span class="card-tag tag-nagarik">G2C Consent Engine</span>
+                <h3>Nagarik Portal</h3>
+                <p>Citizen dashboard for reviewing time-bound data access requests, inspecting requesting agencies, and granting cryptographic consent.</p>
+            </div>
+            <a href="/citizen" class="portal-link btn-nagarik">Open Nagarik View &rarr;</a>
+        </div>
+
+        <!-- Immutable Audit Trail -->
+        <div class="portal-card card-audit">
+            <div>
+                <span class="card-tag tag-audit">Integrity & Oversight</span>
+                <h3>Audit Ledger</h3>
+                <p>Inspection panel displaying SHA-256 tamper-evident logs for every inter-agency attribute query in compliance with data protection standards.</p>
+            </div>
+            <a href="/audit" class="portal-link btn-audit">Inspect Logs &rarr;</a>
+        </div>
+
+        <!-- Swagger Docs -->
+        <div class="portal-card card-api">
+            <div>
+                <span class="card-tag tag-api">Developer / GEA Specs</span>
+                <h3>REST API Contracts</h3>
+                <p>OpenAPI / Swagger interactive endpoints for testing cross-agency payload schemas, token validation, and IRD provider responses.</p>
+            </div>
+            <a href="/docs" class="portal-link btn-api">Open Swagger Docs &rarr;</a>
+        </div>
+    </main>
+
+  <div class="info-box">
+    <div>
+        <strong>Interoperability Model:</strong> Request &rarr; Citizen Push Consent &rarr; Scoped Boolean Attribute Response &rarr; Non-Repudiable Hashed Audit.
+    </div>
+    <div>
+        <strong>Standard:</strong> Nepal GEA &amp; Digital Nepal Framework
+    </div>
+</div>
+    </div>
+
+    <footer>
+        जननी जन्मभूमिश्च स्वर्गादपि गरीयसी &bull; Academic E-Governance Prototype &bull; Ministry of Communication and Information Technology (Mock Gateway)
+    </footer>
+</body>
+</html>
